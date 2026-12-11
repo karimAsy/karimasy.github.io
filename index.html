@@ -345,10 +345,10 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
       </footer>
     </main>
 
-    <!-- RIGHT STICKY RAIL (Compact: Profile + Model + Related Resources all fit while scrolling) -->
-    <aside class="rail-right">
+    <!-- RIGHT STICKY RAIL: Profile (81px -> 65px on scroll) -> Related Resources -> Try the Model -->
+    <aside class="rail-right" id="railRight">
 
-      <!-- 1. Standalone Compact Profile Block -->
+      <!-- 1. Standalone Profile Block -->
       <div class="profile-card">
         <div class="avatar-container">
           <img src="assets/me.jpg" alt="Karim M. Asy pixel art portrait" class="profile-avatar" onerror="this.style.display='none'; document.getElementById('avatarMark').style.display='grid';" />
@@ -360,20 +360,7 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
         </div>
       </div>
 
-      <!-- 2. Standalone Try the Model Block -->
-      <div class="spotlight-wrap">
-        <div class="spotlight-card">
-          <h2 class="spotlight-title">Try the Model</h2>
-          <p class="spotlight-text">
-            Pre-trained 2.62 KB Koopman OSQP-MPC on CPU in under 1 ms.
-          </p>
-          <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" class="spotlight-btn" target="_blank" rel="noopener">
-            Open GitHub Repo
-          </a>
-        </div>
-      </div>
-
-      <!-- 3. Always-Visible Related Resources -->
+      <!-- 2. High-Priority Academic Links -->
       <div class="related-block">
         <div class="related-title">RELATED RESOURCES</div>
         <ul class="related-list">
@@ -414,6 +401,19 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
             </a>
           </li>
         </ul>
+      </div>
+
+      <!-- 3. Standalone Dark Spotlight Card -->
+      <div class="spotlight-wrap">
+        <div class="spotlight-card">
+          <h2 class="spotlight-title">Try the Model</h2>
+          <p class="spotlight-text">
+            Pre-trained 2.62 KB Koopman OSQP-MPC on CPU in under 1 ms.
+          </p>
+          <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" class="spotlight-btn" target="_blank" rel="noopener">
+            Open GitHub Repo
+          </a>
+        </div>
       </div>
 
     </aside>

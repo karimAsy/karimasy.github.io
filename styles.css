@@ -1,6 +1,6 @@
 /* ==========================================================================
    Karim M. Asy — Minimal Editorial Documentation Portfolio
-   Mobile-friendly + viewport-fitted sticky right rail
+   Scroll-responsive avatar (81px -> 65px) + Related Resources prioritized
    ========================================================================== */
 
 :root {
@@ -218,7 +218,7 @@ code {
   margin: 0 auto;
   padding: 32px 28px 72px;
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 280px;
+  grid-template-columns: 220px minmax(0, 1fr) 288px;
   gap: 48px;
   align-items: start;
 }
@@ -800,8 +800,9 @@ code {
 }
 
 /* ==========================================================================
-   RIGHT STICKY RAIL — Compact (~470px total height) so Profile + Model +
-   Related Resources are ALL visible together while scrolling on desktop!
+   RIGHT STICKY RAIL
+   - Avatar: 81px (1.5x of 54px) before scroll -> 65px (1.2x of 54px) on scroll
+   - Order: Profile -> Related Resources -> Try the Model
    ========================================================================== */
 .rail-right {
   position: sticky;
@@ -812,18 +813,18 @@ code {
   padding-right: 2px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
-/* 1. Compact Standalone Profile Card */
 .profile-card {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   background: var(--surface);
   border: 1px solid #eef0f3;
-  border-radius: 14px;
-  padding: 12px 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  transition: padding 0.24s cubic-bezier(0.22, 1, 0.36, 1), gap 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .avatar-container {
@@ -831,25 +832,43 @@ code {
 }
 
 .profile-avatar {
-  width: 54px;
-  height: 54px;
+  width: 81px;
+  height: 81px;
   border-radius: 50%;
   object-fit: cover;
   image-rendering: pixelated;
   border: 2px solid #dadce0;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .profile-mark {
   display: none;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 81px;
+  height: 81px;
   border-radius: 50%;
   background: linear-gradient(135deg, #34a853 0%, #4285f4 55%, #ea4335 100%);
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 700;
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), font-size 0.24s ease;
+}
+
+/* Scrolled state: smoothly shrinks from 81px (1.5x) to 65px (1.2x) */
+.rail-right.is-scrolled .profile-card {
+  padding: 11px 14px;
+  gap: 12px;
+}
+
+.rail-right.is-scrolled .profile-avatar,
+.rail-right.is-scrolled .profile-mark {
+  width: 65px;
+  height: 65px;
+}
+
+.rail-right.is-scrolled .profile-mark {
+  font-size: 20px;
 }
 
 .profile-info {
@@ -858,20 +877,70 @@ code {
 
 .profile-name {
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--text);
   line-height: 1.25;
 }
 
 .profile-title {
-  font-size: 12px;
+  font-size: 12.2px;
   color: var(--text-2);
   line-height: 1.35;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
-/* 2. Compact Standalone "Try the Model" Card */
+/* 2. High-Priority Related Resources */
+.related-block {
+  padding: 2px 4px 0;
+}
+
+.related-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.related-list li {
+  border-top: 1px solid var(--border);
+}
+
+.related-list li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.related-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none !important;
+}
+
+.related-list a:hover {
+  color: var(--blue);
+}
+
+.related-list .arrow {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* 3. Standalone Dark "Try the Model" Spotlight Card */
 .spotlight-wrap {
   background: var(--surface);
   border: 1px solid #eef0f3;
@@ -923,56 +992,6 @@ code {
 
 .spotlight-btn:hover {
   background: #f1f3f4;
-}
-
-/* 3. Compact Always-Visible Related Resources */
-.related-block {
-  padding: 2px 4px 0;
-}
-
-.related-title {
-  font-family: var(--font-display);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  color: var(--text-2);
-  margin-bottom: 6px;
-}
-
-.related-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.related-list li {
-  border-top: 1px solid var(--border);
-}
-
-.related-list li:last-child {
-  border-bottom: 1px solid var(--border);
-}
-
-.related-list a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 7px 4px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text);
-  text-decoration: none !important;
-}
-
-.related-list a:hover {
-  color: var(--blue);
-}
-
-.related-list .arrow {
-  color: var(--text-2);
-  font-size: 13px;
 }
 
 /* ---------- Modals & Toast ---------- */
@@ -1090,7 +1109,7 @@ code {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (Tablet & Mobile-First Ergonomics)
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
    ========================================================================== */
 @media (max-width: 1120px) {
   .page-shell {
@@ -1110,8 +1129,15 @@ code {
     border-top: 1px solid var(--border);
   }
 
+  .rail-right.is-scrolled .profile-avatar,
+  .rail-right.is-scrolled .profile-mark {
+    width: 81px;
+    height: 81px;
+  }
+
   .related-block {
     grid-column: 1 / -1;
+    order: 3;
   }
 
   .related-list {
@@ -1185,6 +1211,14 @@ code {
     gap: 14px;
     padding-top: 20px;
     border-top: 1px solid var(--border);
+  }
+
+  .related-block {
+    order: 2;
+  }
+
+  .spotlight-wrap {
+    order: 3;
   }
 
   .doc-section {

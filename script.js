@@ -9,6 +9,24 @@
     timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   }
 
+  // Scroll-responsive avatar scaling (81px at top -> 65px while scrolled)
+  const railRight = document.getElementById("railRight");
+  if (railRight) {
+    let scrolledState = false;
+    function updateScrollState() {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (!scrolledState && y > 50) {
+        scrolledState = true;
+        railRight.classList.add("is-scrolled");
+      } else if (scrolledState && y < 15) {
+        scrolledState = false;
+        railRight.classList.remove("is-scrolled");
+      }
+    }
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    updateScrollState();
+  }
+
   // Mobile menu
   const menuBtn = document.getElementById("menuToggle");
   const topNav = document.getElementById("topNav");
@@ -25,7 +43,7 @@
     );
   }
 
-  // Collapsible TOC (auto-collapse on mobile so page stays clean)
+  // Collapsible TOC (auto-collapse on mobile)
   const tocToggle = document.getElementById("tocToggle");
   const tocBox = document.getElementById("tocBox");
   if (tocToggle && tocBox) {
