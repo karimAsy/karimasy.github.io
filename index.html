@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karim M. Asy — Control, Physics-Informed Learning &amp; Autonomous Robotics</title>
+  <meta name="description" content="Academic portfolio of Karim M. Asy, Assistant Lecturer &amp; Robotics Researcher specializing in sub-millisecond adaptive Koopman MPC, Physics-Informed Neural Networks (PINNs), and multi-modal mobile robotics." />
+  <meta name="author" content="Karim Mohamed Abdelrahem Asy" />
+  <meta name="keywords" content="Karim Asy, Koopman MPC, OSQP, PINN, Quadrotor Control, Multibody Dynamics, Robotics, ISA Transactions, E-JUST, Menoufia University" />
+
+  <!-- Open Graph / LinkedIn / Academic Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://karimasy.github.io/" />
+  <meta property="og:title" content="Karim M. Asy — Control, PINNs &amp; Multi-Modal Mobile Robotics" />
+  <meta property="og:description" content="Sub-millisecond adaptive Koopman OSQP-MPC, Physics-Informed Neural Networks, and embedded robotic systems. First author in ISA Transactions (Q1) and IEEE SICE." />
+  <meta property="og:image" content="https://karimasy.github.io/assets/architecture.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Karim M. Asy — Robotics &amp; Control Researcher" />
+  <meta name="twitter:description" content="Ultra-fast adaptive Koopman MPC (0.17 ms CPU-only, 2.62 KB SRAM), DAE-PINNs for multibody dynamics, and hybrid parallel manipulators." />
+  <meta name="twitter:image" content="https://karimasy.github.io/assets/architecture.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Favicon (inline SVG monogram) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B5394'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23ffffff'%3EKA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">KA</span>
+        <span class="brand-text">Karim M. Asy</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#software">Open Source</a>
+        <a href="#hardware">Hardware &amp; Teaching</a>
+        <a href="#contact">Contact</a>
+        <a href="Resume.pdf" class="nav-cv-btn" target="_blank" rel="noopener">CV (PDF)</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Prospective Ph.D. Applicant (Fall 2027) &middot; Open to Hardware Flight Collaborations
+          </div>
+
+          <h1 class="hero-title">Karim M. Asy</h1>
+          <p class="hero-subtitle">
+            Assistant Lecturer &amp; Robotics Researcher &mdash; <strong>Control, Estimation &amp; Multi-Modal Mobile Robotics</strong>
+          </p>
+          <p class="hero-bio">
+            I design <strong>physics-aware learning</strong> and <strong>sub-millisecond adaptive control</strong> algorithms for resource-constrained autonomous robots. My work bridges analytical Newton&ndash;Euler mechanics, Differential-Algebraic Equation PINNs, and convex Koopman OSQP-MPC to achieve chatter-free, GPU-free control across aerial, multibody, and parallel robotic platforms.
+          </p>
+
+          <p class="hero-affiliation">
+            Robotics Group, Faculty of Engineering, <strong>Menoufia University</strong> &middot; M.Sc. in Mechatronics &amp; Robotics, <strong>E-JUST</strong> (GPA 3.51/4.00)
+          </p>
+
+          <div class="hero-cta">
+            <a href="Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Download CV
+            </a>
+            <a href="https://scholar.google.com/citations?user=5iHwQr8AAAAJ" class="btn btn-secondary" target="_blank" rel="noopener">
+              Google Scholar
+            </a>
+            <a href="https://github.com/karimAsy" class="btn btn-secondary" target="_blank" rel="noopener">
+              GitHub
+            </a>
+            <a href="https://youtu.be/Pqpmd5YXKkU" class="btn btn-secondary" target="_blank" rel="noopener">
+              4K Flight Benchmark
+            </a>
+            <a href="mailto:Karim.asy@sh-eng.menofia.edu.eg" class="btn btn-ghost">
+              Email
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="avatar-frame">
+            <img src="assets/profile.jpg" alt="Portrait of Karim M. Asy" class="avatar-img" id="profileImg" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';" />
+            <div class="avatar-fallback" id="avatarFallback">
+              <span>KA</span>
+              <small>Robotics &amp; Control</small>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <span class="kpi-value">0.17 ms</span>
+              <span class="kpi-label">CPU OSQP Solve</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-value">2.62 KB</span>
+              <span class="kpi-label">STM32F4 SRAM</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-value">&gt;85%</span>
+              <span class="kpi-label">RMSE Reduction</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-value">Q1</span>
+              <span class="kpi-label">ISA Trans. (IF 6.6)</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- News / Milestones Bar -->
+    <section class="news-strip">
+      <div class="container">
+        <div class="news-header">
+          <span class="section-eyebrow">Recent Milestones</span>
+        </div>
+        <ul class="news-list">
+          <li>
+            <span class="news-date">Dec 2026</span>
+            <span>Released pre-trained AscTec Pelican weights (<code>koopman_weights.pt</code>), 2.62 KB float64 matrices, and live-coupled OSQP-MPC benchmarks on <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" target="_blank" rel="noopener">GitHub</a> &amp; <a href="https://youtu.be/Pqpmd5YXKkU" target="_blank" rel="noopener">YouTube 4K</a>.</span>
+          </li>
+          <li>
+            <span class="news-date">Nov 2026</span>
+            <span>First-author article published in <strong>ISA Transactions</strong> (Elsevier, Q1 | IF: 6.6 | CiteScore: 13.9 | 94th Percentile in Control &amp; Systems Engineering). <a href="https://www.sciencedirect.com/science/article/pii/S001905782600594X" target="_blank" rel="noopener">Read on ScienceDirect &rarr;</a></span>
+          </li>
+          <li>
+            <span class="news-date">Jul 2026</span>
+            <span>Submitted first &amp; corresponding-author manuscript on generalized-coordinate DAE-PINNs and the <em>Broken Linkage Pathology</em> to the <strong>Journal of Robotics and Control (JRC)</strong>.</span>
+          </li>
+          <li>
+            <span class="news-date">Mar 2024</span>
+            <span>Appointed Assistant Lecturer in the Robotics Group at Menoufia University after completing M.Sc. at E-JUST on a full merit scholarship.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Research Pillars -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Research Agenda</span>
+          <h2>Three Interconnected Research Pillars</h2>
+          <p class="section-lead">
+            Replacing black-box fragility and heavy onboard GPUs with analytically grounded, verifiable, microcontroller-ready autonomy.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-tag">01 &middot; Aerial &amp; Adaptive Control</div>
+            <h3>Ultra-Fast Adaptive Koopman MPC</h3>
+            <p>
+              Decoupling asynchronous single-parameter Physics-Informed Neural Networks (200 Hz) from convex sparse OSQP-MPC solves online mass shifts in <strong>80 ms</strong> without re-factorizing or pausing control&mdash;running in <strong>0.17&ndash;0.44 ms</strong> on CPU-only hardware.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Koopman Operator</span>
+              <span class="chip">OSQP</span>
+              <span class="chip">STM32F4</span>
+              <span class="chip">3D Inertia Adaptation</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-tag">02 &middot; Multibody &amp; Legged Dynamics</div>
+            <h3>Constrained DAE-PINNs &amp; Zero-Lag Estimation</h3>
+            <p>
+              Formulating generalized-coordinate Differential-Algebraic Equation PINNs that bypass explicit Lagrange multipliers, harness FP32 implicit stochastic regularization, and eliminate the <em>Broken Linkage Pathology</em> via strict epoch-zero geometric constraints.
+            </p>
+            <div class="chip-row">
+              <span class="chip">DAE-PINNs</span>
+              <span class="chip">Hamiltonian Mechanics</span>
+              <span class="chip">Zero-Lag Estimation</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-tag">03 &middot; Parallel &amp; Embodied Mechatronics</div>
+            <h3>Hybrid Parallel Mechanisms &amp; Safe Actuation</h3>
+            <p>
+              Coupling 3-DOF Delta translational stages with 3-DOF Spherical Parallel Manipulators (SPM) on dual-level embedded stacks (NI myRIO, Jetson Nano, Teensy 4.1) with closed-form kinematics (&lt;0.2% error) and compliant task-to-torque control.
+            </p>
+            <div class="chip-row">
+              <span class="chip">6-DOF Parallel Robots</span>
+              <span class="chip">ROS 2 / ros2_control</span>
+              <span class="chip">Simscape / ADAMS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Publications -->
+    <section class="section section-alt" id="publications">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-eyebrow">Selected Works</span>
+            <h2>Publications &amp; Manuscripts</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter publications">
+            <button class="filter-btn active" data-filter="all">All (3)</button>
+            <button class="filter-btn" data-filter="aerial">Aerial &amp; Control</button>
+            <button class="filter-btn" data-filter="multibody">Multibody &amp; PINNs</button>
+            <button class="filter-btn" data-filter="parallel">Parallel Robots</button>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <!-- Pub 1: ISA Transactions -->
+          <article class="pub-card featured-pub" data-category="aerial multibody">
+            <div class="pub-media">
+              <img src="assets/architecture.png" alt="Asynchronous PINN-Adaptive Koopman MPC Architecture" class="zoomable-img" onerror="this.parentElement.classList.add('img-fallback')" />
+              <div class="pub-media-placeholder">
+                <span>ISA Transactions (2026)</span>
+                <small>Decoupled 200 Hz PINN + Sub-ms OSQP-MPC</small>
+              </div>
+              <span class="media-hint">Click to zoom</span>
+            </div>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="badge badge-primary">ISA Transactions (Elsevier) &middot; Q1</span>
+                <span class="badge badge-metric">IF: 6.6 &middot; CiteScore: 13.9 &middot; 94th Pct</span>
+                <span class="badge badge-success">Published &middot; Nov 2026</span>
+              </div>
+              <h3>Asynchronous Physics-Aware Adaptation for Ultra-Fast Koopman MPC on Agile Quadrotors</h3>
+              <p class="pub-authors"><strong>Karim M. Asy</strong>, Haitham El-Hussieny</p>
+              <p class="pub-summary">
+                Decouples a single-parameter Newton&ndash;Euler PINN running asynchronously at 200 Hz from a sparse convex OSQP-MPC solver built on a spectrally stabilized Koopman autoencoder, updating <code>B_adapt = B &middot; m0 / (m0 + &Delta;m)</code> online with zero pause in control. Validated on the 54-flight AscTec Pelican dataset and unified reality-gap benchmarks (10 m/s wind, 0.05 s motor lag, &minus;0.90 kg payload drop): <strong>0.17&ndash;0.44 ms</strong> CPU solve time (12.9&times; faster than DK-MPC), <strong>2.62 KB SRAM</strong> (1.03% of STM32F4), <strong>80 ms</strong> mass convergence (98.76% accuracy), <strong>&gt;85% RMSE reduction</strong>, and <strong>&gt;10&times; lower thrust variance</strong> than SMC.
+              </p>
+              <div class="pub-actions">
+                <a href="https://www.sciencedirect.com/science/article/pii/S001905782600594X" class="btn-link" target="_blank" rel="noopener">ScienceDirect</a>
+                <a href="https://doi.org/10.1016/j.isatra.2026.11.023" class="btn-link" target="_blank" rel="noopener">DOI</a>
+                <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" class="btn-link btn-link-accent" target="_blank" rel="noopener">GitHub Code &amp; Weights</a>
+                <a href="https://youtu.be/Pqpmd5YXKkU" class="btn-link" target="_blank" rel="noopener">4K Video Demo</a>
+                <button class="btn-link bibtex-trigger" data-bib="bib-isatra">BibTeX</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pub 2: JRC Under Review -->
+          <article class="pub-card" data-category="multibody">
+            <div class="pub-body pub-body-full">
+              <div class="pub-badges">
+                <span class="badge badge-neutral">Journal of Robotics and Control (JRC)</span>
+                <span class="badge badge-warn">Under Review &middot; 2026</span>
+                <span class="badge badge-neutral">First &amp; Corresponding Author</span>
+              </div>
+              <h3>Physics-Informed System Identification in Generalized Coordinates: Stochastic Regularization and Curriculum Pathologies in Multibody Dynamics</h3>
+              <p class="pub-authors"><strong>Karim M. Asy</strong>, Ayman Nada</p>
+              <p class="pub-summary">
+                Introduces a Generalized Static Naive DAE-PINN formulation that bypasses explicit Lagrange multipliers while preserving analytical fidelity; demonstrates FP32 truncation noise as implicit stochastic regularization curbing FP64 overfitting in sparse regimes; and formalizes the <em>Broken Linkage Pathology</em>, proving strict epoch-zero geometric constraint enforcement for zero-lag continuous-time Hamiltonian state estimation.
+              </p>
+              <div class="pub-actions">
+                <span class="muted-note">Preprint &amp; benchmark summary available upon request for Ph.D. committees</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pub 3: IEEE SICE 2023 -->
+          <article class="pub-card" data-category="parallel">
+            <div class="pub-body pub-body-full">
+              <div class="pub-badges">
+                <span class="badge badge-primary">62nd IEEE SICE Annual Conference</span>
+                <span class="badge badge-success">Published &middot; Tsu City, Japan (2023)</span>
+              </div>
+              <h3>Conceptual Design and Kinematic Analysis of Hybrid Parallel Robot for Accurate Position and Orientation</h3>
+              <p class="pub-authors"><strong>Karim M. Asy</strong>, Ahmed B. Zaky, Haitham El-Hussieny, Hiroyuki Ishii, Mahmoud Elsamanty</p>
+              <p class="pub-summary">
+                Presents a 6-DOF hybrid parallel robot coupling a 3-DOF Delta translational stage with a 3-DOF Spherical Parallel Manipulator (SPM). Closed-form MATLAB kinematics were verified against CAD-derived Simscape Multibody dynamics (&lt;0.2% position/orientation error) on a dual-level Jetson Nano + Teensy 4.1 + Arduino Due architecture, and extended in my M.Sc. thesis with 5-fold cross-validated neural inverse kinematics (&lt;0.2% MSE).
+              </p>
+              <div class="pub-actions">
+                <a href="https://ieeexplore.ieee.org/document/10354230" class="btn-link" target="_blank" rel="noopener">IEEE Xplore</a>
+                <button class="btn-link bibtex-trigger" data-bib="bib-sice">BibTeX</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open-Source Code & Visual Benchmark Showcase -->
+    <section class="section" id="software">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Reproducible Benchmarks &amp; Open Source</span>
+          <h2>Live Model Verification &amp; 4K Benchmark</h2>
+          <p class="section-lead">
+            Clone <code>karimAsy/async-pinn-koopman-mpc</code> to inspect the exact float64 Koopman matrices, load the portable 12-state PyTorch weights, and reproduce live-coupled payload-drop tracking in minutes.
+          </p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="video-card">
+            <a href="https://youtu.be/Pqpmd5YXKkU" target="_blank" rel="noopener" class="video-thumb-link" aria-label="Watch 4K Benchmark Video on YouTube">
+              <img src="https://img.youtube.com/vi/Pqpmd5YXKkU/maxresdefault.jpg" alt="4K UHD Quadrotor Payload Drop Benchmark Video Thumbnail" loading="lazy" />
+              <span class="play-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Watch 4K Demo
+              </span>
+            </a>
+            <div class="card-caption">
+              <strong>4K UHD Payload-Drop Showdown</strong> &mdash; Hover, Linear, and Lemniscate trajectories under abrupt &minus;0.90 kg drop (Blind DK-MPC vs. PINN-Adaptive Koopman OSQP-MPC).
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span class="code-title">Quick Start &mdash; AscTec Pelican Model</span>
+              <button class="copy-code-btn" data-copy-target="quickstartCode">Copy</button>
+            </div>
+            <pre id="quickstartCode"><code>git clone https://github.com/karimAsy/async-pinn-koopman-mpc.git
+cd async-pinn-koopman-mpc
+pip install -r requirements.txt
+
+# 1. Verify 2.62 KB SRAM footprint &amp; NPZ &lt;-&gt; PT sync (0.00e+00 diff)
+python benchmarks/01_memory_and_hardware_profile.py
+
+# 2. Run 12-state Deep Koopman rollout (models/koopman_weights.pt)
+python benchmarks/02_pelican_multistep_eval.py
+
+# 3. Live-coupled PINN + OSQP-MPC 3D payload-drop benchmark (~0.14 ms)
+python benchmarks/04_closed_loop_payload_drop.py</code></pre>
+            <div class="repo-meta-footer">
+              <span><strong>Verified Airframe:</strong> AscTec Pelican (54 real flights, 100 Hz)</span>
+              <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" target="_blank" rel="noopener">Open Repository &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figures Gallery -->
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <img src="assets/closed_loop_payload_drop.png" alt="Live-Coupled PINN + OSQP-MPC 3D Payload Drop Benchmark" class="zoomable-img" onerror="this.parentElement.style.display='none'" />
+            <figcaption><strong>Live Closed-Loop Payload Drop (&minus;0.90 kg):</strong> 98.3% Hover, 94.0% Linear, and 92.4% Lemniscate RMSE reduction at ~0.14 ms OSQP solve time.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/pinn_noise_robustness.png" alt="PINN Robustness to Escalating IMU Accelerometer Noise" class="zoomable-img" onerror="this.parentElement.style.display='none'" />
+            <figcaption><strong>IMU Noise Robustness (0.0&times;&ndash;2.5&times;):</strong> Maintains &le;1.66% mass error (8.3 g) even at &sigma; = 1.0 m/s&sup2; vibration noise.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/theoretical_inertia_shift.png" alt="Center-of-Mass and Parallel-Axis Inertia Tensor Shift" class="zoomable-img" onerror="this.parentElement.style.display='none'" />
+            <figcaption><strong>3D Inertia-Tensor Roadmap:</strong> Continuous CoM offset and parallel-axis rotational inertia surge for eccentric aerial manipulation loads.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware, Teaching & Service -->
+    <section class="section section-alt" id="hardware">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Engineering &amp; Academic Impact</span>
+          <h2>Hardware Systems, Teaching &amp; Leadership</h2>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h3>Hardware &amp; Mechatronic Builds</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Multi-Functional 6-Axis Platform &amp; 3-DOF SPM Prototype (2025&ndash;Present):</strong>
+                Leading system architecture and real-time integration of an instrumented 3-DOF Spherical Parallel Manipulator on NI myRIO with optical rotary encoders, vision-guided feedback, and digital twin simulation.
+              </li>
+              <li>
+                <strong>6-DOF Hybrid Parallel Robot (M.Sc. Thesis, E-JUST):</strong>
+                Designed dual-level embedded compute and actuation pipeline (Jetson Nano, Teensy 4.1, Arduino Due) verified against Simscape Multibody dynamics (&lt;0.2% error).
+              </li>
+              <li>
+                <strong>Industrial 3-Axis CNC Router &amp; FEA Tracks:</strong>
+                Built and commissioned a 3-axis motorized CNC motion platform; executed ANSYS hyperelastic FEA, topology optimization, and MSC ADAMS constrained multibody simulations.
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Teaching, Mentorship &amp; Service</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Assistant Lecturer &mdash; Robotics Group, Menoufia University (03/2024&ndash;Present):</strong>
+                Teaching <em>Robotics</em>, <em>Advanced Control</em>, <em>Mechatronic System Design</em>, and <em>Computer Programming</em> for 110+ undergraduates/semester; supervising ROS/Yanshee humanoid and mobile robot graduation projects.
+              </li>
+              <li>
+                <strong>Teaching Assistant &mdash; Mechanical Design Group (12/2018&ndash;02/2021):</strong>
+                Instructed <em>Automatic Control</em>, <em>Theory of Machines</em>, and <em>Mechanical Design</em> across 6 terms (1,200+ students mentored across career).
+              </li>
+              <li>
+                <strong>Academic Leadership &amp; Honors:</strong>
+                Executive Board Member, E-JUST Graduate Student Association (representing 150+ postgraduates from 10+ nationalities); Menoufia Educational Quality &amp; Accreditation Committee; B.Sc. Ranked 2nd/122 (Top 2%, Honors).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Technical Stack -->
+        <div class="skills-strip">
+          <div class="skill-group">
+            <span class="skill-cat">Control &amp; Estimation</span>
+            <p>Koopman MPC, OSQP, Optimal/Nonlinear Control, Adaptive &amp; Variable Impedance Control, Kalman Filtering, Zero-Lag State Estimation, System Identification</p>
+          </div>
+          <div class="skill-group">
+            <span class="skill-cat">AI &amp; Scientific Computing</span>
+            <p>PyTorch, DAE-PINNs, Deep Koopman Operators, Reinforcement Learning (SAC, PPO), Python (NumPy, SciPy, Scikit-learn), MATLAB / Simulink / Simscape, C++</p>
+          </div>
+          <div class="skill-group">
+            <span class="skill-cat">Robotics &amp; Embedded</span>
+            <p>ROS / ROS 2 (ros2_control, Gazebo, MoveIt), MSC ADAMS, ANSYS, SolidWorks, NI myRIO, Jetson Nano, Teensy 4.1, STM32-class MCUs, Linux/Ubuntu, Git, LaTeX/TikZ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration & Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-banner">
+          <div class="contact-text">
+            <span class="section-eyebrow">Ph.D. Fall 2027 &amp; Hardware Collaborations</span>
+            <h2>Let&rsquo;s Connect on Real-Time Control &amp; Flight Validation</h2>
+            <p>
+              I am applying for <strong>Fall 2027 Ph.D.</strong> positions in Robotics, Control, and Embodied AI, and actively welcome collaborations with aerial robotics labs (PX4, Crazyflie, STM32, Vicon/OptiTrack) on physical flight validation and full 3D inertia-tensor online adaptation.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:Karim.asy@sh-eng.menofia.edu.eg" class="btn btn-primary">Karim.asy@sh-eng.menofia.edu.eg</a>
+            <div class="contact-sublinks">
+              <a href="https://scholar.google.com/citations?user=5iHwQr8AAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+              <span>&middot;</span>
+              <a href="https://github.com/karimAsy" target="_blank" rel="noopener">GitHub</a>
+              <span>&middot;</span>
+              <a href="https://youtu.be/Pqpmd5YXKkU" target="_blank" rel="noopener">YouTube 4K</a>
+              <span>&middot;</span>
+              <a href="Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Karim M. Asy &middot; Menoufia University, Egypt.</p>
+      <p class="footer-note">Built as a fast, zero-dependency static site hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- Hidden BibTeX Data -->
+  <template id="bib-isatra">@article{asy2026asynchronous,
+  title     = {Asynchronous physics-aware adaptation for ultra-fast Koopman MPC on agile quadrotors},
+  author    = {Asy, Karim M. and El-Hussieny, Haitham},
+  journal   = {ISA Transactions},
+  year      = {2026},
+  month     = {nov},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.isatra.2026.11.023},
+  url       = {https://www.sciencedirect.com/science/article/pii/S001905782600594X}
+}</template>
+
+  <template id="bib-sice">@inproceedings{asy2023conceptual,
+  title     = {Conceptual Design and Kinematic Analysis of Hybrid Parallel Robot for Accurate Position and Orientation},
+  author    = {Asy, Karim M. and Zaky, Ahmed B. and El-Hussieny, Haitham and Ishii, Hiroyuki and Elsamanty, Mahmoud},
+  booktitle = {Proceedings of the 62nd Annual Conference of the Society of Instrument and Control Engineers of Japan (SICE)},
+  pages     = {558--563},
+  year      = {2023},
+  organization = {IEEE},
+  url       = {https://ieeexplore.ieee.org/document/10354230}
+}</template>
+
+  <!-- BibTeX Modal -->
+  <div class="modal-backdrop" id="bibModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bibModalTitle">
+      <div class="modal-header">
+        <h3 id="bibModalTitle">BibTeX Citation</h3>
+        <button class="icon-btn" id="closeBibModal" aria-label="Close modal">&times;</button>
+      </div>
+      <pre class="modal-code" id="bibModalContent"></pre>
+      <div class="modal-footer">
+        <button class="btn btn-primary" id="copyBibBtn">Copy BibTeX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="closeLightbox" aria-label="Close image preview">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
