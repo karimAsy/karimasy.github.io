@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Quick uploader for https://karimasy.github.io
 REPO_URL="https://github.com/karimAsy/karimasy.github.io.git"
-MSG="${1:-Update academic portfolio site}"
+MSG="${1:-Redesign minimal portfolio site}"
 
 if [ ! -d ".git" ]; then
   git init -b main
@@ -18,4 +17,4 @@ else
 fi
 
 git push -u origin main
-echo "[OK] Deployed! Check https://karimasy.github.io in ~60 seconds."
+echo "[OK] Live at https://karimasy.github.io in ~60 seconds."

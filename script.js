@@ -1,80 +1,110 @@
-// Theme initialization & persistence
 (function () {
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  root.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
-
-  const themeToggle = document.getElementById("themeToggle");
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("theme", next);
-    });
-  }
-
-  // Mobile nav toggle
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const navLinks = document.getElementById("navLinks");
-  if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => navLinks.classList.remove("open"))
-    );
-  }
-
-  // Toast helper
+  // Toast notification
   const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-  function showToast(msg) {
+  let timer = null;
+  function notify(msg) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    clearTimeout(timer);
+    timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   }
 
-  // Copy code blocks
-  document.querySelectorAll(".copy-code-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const target = document.getElementById(btn.dataset.copyTarget);
-      if (!target) return;
+  // Mobile menu
+  const menuBtn = document.getElementById("menuToggle");
+  const topNav = document.getElementById("topNav");
+  if (menuBtn && topNav) {
+    menuBtn.addEventListener("click", () => topNav.classList.toggle("open"));
+    topNav.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => topNav.classList.remove("open"))
+    );
+  }
+
+  // Collapsible TOC
+  const tocToggle = document.getElementById("tocToggle");
+  if (tocToggle) {
+    tocToggle.addEventListener("click", () => {
+      const box = tocToggle.closest(".toc-box");
+      const collapsed = box.classList.toggle("collapsed");
+      tocToggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+  }
+
+  // Scrollspy for Left TOC active blue indicator
+  const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+  const sections = tocLinks
+    .map((l) => document.querySelector(l.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = "#" + entry.target.id;
+            tocLinks.forEach((l) =>
+              l.classList.toggle("active", l.getAttribute("href") === id)
+            );
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+
+  // Copy as Markdown
+  const copyMdBtn = document.getElementById("copyMdBtn");
+  const mdTpl = document.getElementById("profile-markdown");
+  if (copyMdBtn && mdTpl) {
+    copyMdBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(target.innerText);
-        showToast("Commands copied to clipboard");
+        await navigator.clipboard.writeText(mdTpl.innerHTML.trim());
+        notify("Copied portfolio summary as Markdown");
       } catch {
-        showToast("Select and copy manually");
+        notify("Copy failed — please try manually");
       }
     });
-  });
+  }
 
-  // Publication category filters
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const pubCards = document.querySelectorAll(".pub-card");
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const filter = btn.dataset.filter;
-      pubCards.forEach((card) => {
-        const cats = (card.dataset.category || "").split(" ");
-        card.style.display = filter === "all" || cats.includes(filter) ? "" : "none";
-      });
+  // Share link button
+  const shareBtn = document.getElementById("shareBtn");
+  if (shareBtn) {
+    shareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        notify("Link copied to clipboard");
+      } catch {
+        notify("Copy URL from address bar");
+      }
+    });
+  }
+
+  // Copy CLI snippet
+  document.querySelectorAll(".code-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.target);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText);
+        notify("Commands copied");
+      } catch {
+        notify("Copy manually");
+      }
     });
   });
 
   // BibTeX modal
   const bibModal = document.getElementById("bibModal");
-  const bibContent = document.getElementById("bibModalContent");
-  const closeBib = document.getElementById("closeBibModal");
-  const copyBib = document.getElementById("copyBibBtn");
+  const bibText = document.getElementById("bibText");
+  const closeBib = document.getElementById("closeBib");
+  const copyBib = document.getElementById("copyBib");
 
-  document.querySelectorAll(".bibtex-trigger").forEach((btn) => {
+  document.querySelectorAll(".bibtex-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const tpl = document.getElementById(btn.dataset.bib);
-      if (!tpl || !bibModal || !bibContent) return;
-      bibContent.textContent = tpl.innerHTML.trim();
+      if (!tpl || !bibModal || !bibText) return;
+      bibText.textContent = tpl.innerHTML.trim();
       bibModal.hidden = false;
     });
   });
@@ -86,49 +116,46 @@
     });
   }
 
-  if (copyBib && bibContent) {
+  if (copyBib && bibText) {
     copyBib.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(bibContent.textContent);
-        showToast("BibTeX copied to clipboard");
+        await navigator.clipboard.writeText(bibText.textContent);
+        notify("BibTeX copied");
       } catch {
-        showToast("Could not copy automatically");
+        notify("Copy manually");
       }
     });
   }
 
-  // Lightbox for technical figures
-  const lightbox = document.getElementById("lightboxModal");
+  // Image lightbox
+  const imgModal = document.getElementById("imgModal");
   const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxCap = document.getElementById("lightboxCaption");
-  const closeLightbox = document.getElementById("closeLightbox");
+  const closeImg = document.getElementById("closeImg");
 
-  document.querySelectorAll(".zoomable-img").forEach((img) => {
+  document.querySelectorAll(".zoomable").forEach((img) => {
     img.addEventListener("click", () => {
-      if (!lightbox || !lightboxImg) return;
+      if (!imgModal || !lightboxImg) return;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
-      lightboxCap.textContent = img.alt || "";
-      lightbox.hidden = false;
+      imgModal.hidden = false;
     });
   });
 
-  if (closeLightbox && lightbox) {
-    closeLightbox.addEventListener("click", () => (lightbox.hidden = true));
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.hidden = true;
+  if (closeImg && imgModal) {
+    closeImg.addEventListener("click", () => (imgModal.hidden = true));
+    imgModal.addEventListener("click", (e) => {
+      if (e.target === imgModal) imgModal.hidden = true;
     });
   }
 
-  // Escape key closes any open modal
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (bibModal) bibModal.hidden = true;
-      if (lightbox) lightbox.hidden = true;
+      if (imgModal) imgModal.hidden = true;
     }
   });
 
-  // Footer year
-  const yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  // Year
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
 })();
