@@ -1,4 +1,5 @@
 # karimasy.github.io
+<<<<<<< HEAD
 
 Personal academic portfolio for **Karim M. Asy** (Assistant Lecturer & Robotics Researcher — Menoufia University / E-JUST).
 
@@ -9,3 +10,6 @@ Personal academic portfolio for **Karim M. Asy** (Assistant Lecturer & Robotics 
 1. Replace `Resume.pdf` in the repository root with your latest compiled 2-page CV.
 2. Add your headshot photo as `assets/profile.jpg` (optional; a clean KA monogram renders automatically if omitted).
 3. Push changes to `main` (GitHub Pages auto-deploys within ~1 minute).
+=======
+karimasy.github.io/portfolio
+>>>>>>> fe74e3f1e2a2ea1567edcba1271b64a3601891a8
