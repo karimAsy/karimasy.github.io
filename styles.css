@@ -1,6 +1,7 @@
 /* ==========================================================================
    Karim M. Asy — Minimal Editorial Documentation Portfolio
-   Scroll-responsive avatar (81px -> 65px) + Related Resources prioritized
+   - Desktop: 3-col sticky layout, scroll-responsive avatar (81px -> 65px)
+   - Mobile (<=820px): Profile ID card promoted to the very top above bio
    ========================================================================== */
 
 :root {
@@ -1189,36 +1190,63 @@ code {
     display: flex;
     flex-direction: column;
     padding: 20px 16px 48px;
-    gap: 24px;
+    gap: 20px;
+  }
+
+  /* Unwrap .rail-right so .profile-card sits at the very top on mobile
+     while Related Resources and Try the Model stay cleanly at the bottom */
+  .rail-right {
+    display: contents;
+  }
+
+  .profile-card {
+    order: 1;
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .profile-avatar,
+  .profile-mark,
+  .rail-right.is-scrolled .profile-avatar,
+  .rail-right.is-scrolled .profile-mark {
+    width: 72px;
+    height: 72px;
+  }
+
+  .profile-name {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .profile-title {
+    font-size: 13px;
+  }
+
+  .content {
+    order: 2;
+    max-width: 100%;
+  }
+
+  /* Avoid repeating the name right under the top mobile ID card */
+  .hero-section h1 {
+    display: none;
   }
 
   .rail-left {
     position: static;
     max-height: none;
     overflow-y: visible;
-    order: 2;
-  }
-
-  .content {
-    order: 1;
-    max-width: 100%;
-  }
-
-  .rail-right {
     order: 3;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  }
+
+  .related-block {
+    order: 4;
     padding-top: 20px;
     border-top: 1px solid var(--border);
   }
 
-  .related-block {
-    order: 2;
-  }
-
   .spotlight-wrap {
-    order: 3;
+    order: 5;
   }
 
   .doc-section {
