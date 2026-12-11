@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://karimasy.github.io/sitemap.xml

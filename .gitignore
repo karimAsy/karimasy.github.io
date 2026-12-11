@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+build_and_deploy_portfolio.py
+karimasy_github_io_site.zip
