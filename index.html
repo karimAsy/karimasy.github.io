@@ -14,7 +14,7 @@
   <meta property="og:description" content="Sub-millisecond adaptive Koopman OSQP-MPC (0.17 ms, 2.62 KB SRAM), DAE-PINNs for multibody dynamics, and hybrid parallel robotics." />
   <meta property="og:image" content="https://karimasy.github.io/assets/architecture.png" />
 
-  <!-- Fonts: Geometric Sans (Google Sans feel) + Inter + JetBrains Mono -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -26,7 +26,7 @@
 </head>
 <body>
 
-  <!-- Top Dark Bar (Google AI Studio style) -->
+  <!-- Top Dark Bar -->
   <header class="topbar" id="top">
     <div class="topbar-inner">
       <div class="topbar-left">
@@ -52,9 +52,9 @@
       <div class="topbar-right">
         <a href="Resume.pdf" class="topbar-cta" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-          <span>Download CV</span>
+          <span>CV (PDF)</span>
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
@@ -84,7 +84,7 @@
         <span>Copy as markdown</span>
       </button>
 
-      <div class="toc-box">
+      <div class="toc-box" id="tocBox">
         <button class="toc-header" id="tocToggle" type="button" aria-expanded="true">
           <span>In this portfolio</span>
           <svg class="toc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
@@ -345,10 +345,10 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
       </footer>
     </main>
 
-    <!-- RIGHT STICKY RAIL (Google AI Studio Spotlight Card + Related Resources) -->
-    <!-- RIGHT STICKY RAIL (Google AI Studio Inspired Rails) -->
+    <!-- RIGHT STICKY RAIL (Compact: Profile + Model + Related Resources all fit while scrolling) -->
     <aside class="rail-right">
-      <!-- 1. Dedicated Avatar Profile Card -->
+
+      <!-- 1. Standalone Compact Profile Block -->
       <div class="profile-card">
         <div class="avatar-container">
           <img src="assets/me.jpg" alt="Karim M. Asy pixel art portrait" class="profile-avatar" onerror="this.style.display='none'; document.getElementById('avatarMark').style.display='grid';" />
@@ -356,16 +356,16 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
         </div>
         <div class="profile-info">
           <div class="profile-name">Karim M. Asy</div>
-          <div class="profile-title">Assistant Lecturer &amp; Researcher</div>
+          <div class="profile-title">Assistant Lecturer &middot; Robotics &amp; Control</div>
         </div>
       </div>
 
-      <!-- 2. Split Dedicated Model Card -->
+      <!-- 2. Standalone Try the Model Block -->
       <div class="spotlight-wrap">
         <div class="spotlight-card">
           <h2 class="spotlight-title">Try the Model</h2>
           <p class="spotlight-text">
-            Run pre-trained 2.62 KB Koopman OSQP-MPC on CPU in under 1 ms.
+            Pre-trained 2.62 KB Koopman OSQP-MPC on CPU in under 1 ms.
           </p>
           <a href="https://github.com/karimAsy/async-pinn-koopman-mpc" class="spotlight-btn" target="_blank" rel="noopener">
             Open GitHub Repo
@@ -373,7 +373,7 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
         </div>
       </div>
 
-      <!-- 3. Related Resources List -->
+      <!-- 3. Always-Visible Related Resources -->
       <div class="related-block">
         <div class="related-title">RELATED RESOURCES</div>
         <ul class="related-list">
@@ -415,7 +415,10 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
           </li>
         </ul>
       </div>
+
     </aside>
+
+  </div>
 
   <!-- Hidden BibTeX & Markdown Templates -->
   <template id="bib-isatra">@article{asy2026asynchronous,

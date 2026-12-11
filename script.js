@@ -1,5 +1,4 @@
 (function () {
-  // Toast notification
   const toastEl = document.getElementById("toast");
   let timer = null;
   function notify(msg) {
@@ -14,18 +13,28 @@
   const menuBtn = document.getElementById("menuToggle");
   const topNav = document.getElementById("topNav");
   if (menuBtn && topNav) {
-    menuBtn.addEventListener("click", () => topNav.classList.toggle("open"));
+    menuBtn.addEventListener("click", () => {
+      const open = topNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
     topNav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => topNav.classList.remove("open"))
+      a.addEventListener("click", () => {
+        topNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      })
     );
   }
 
-  // Collapsible TOC
+  // Collapsible TOC (auto-collapse on mobile so page stays clean)
   const tocToggle = document.getElementById("tocToggle");
-  if (tocToggle) {
+  const tocBox = document.getElementById("tocBox");
+  if (tocToggle && tocBox) {
+    if (window.innerWidth <= 820) {
+      tocBox.classList.add("collapsed");
+      tocToggle.setAttribute("aria-expanded", "false");
+    }
     tocToggle.addEventListener("click", () => {
-      const box = tocToggle.closest(".toc-box");
-      const collapsed = box.classList.toggle("collapsed");
+      const collapsed = tocBox.classList.toggle("collapsed");
       tocToggle.setAttribute("aria-expanded", String(!collapsed));
     });
   }
@@ -155,7 +164,6 @@
     }
   });
 
-  // Year
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
