@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karim M. Asy — Control, PINNs &amp; Autonomous Robotics</title>
-  <meta name="description" content="Karim M. Asy — Assistant Lecturer &amp; Robotics Researcher. Sub-millisecond adaptive Koopman MPC, Physics-Informed Neural Networks, and multi-modal mobile robotics." />
+  <meta name="description" content="Karim M. Asy — Assistant Lecturer &amp; Robotics Researcher. Sub-millisecond adaptive Koopman MPC, SO(2)-equivariant SO(3)-PINNs, and multi-modal mobile robotics." />
   <meta name="author" content="Karim Mohamed Abdelrahem Asy" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://karimasy.github.io/" />
   <meta property="og:title" content="Karim M. Asy — Control, PINNs &amp; Autonomous Robotics" />
-  <meta property="og:description" content="Sub-millisecond adaptive Koopman OSQP-MPC (0.17 ms, 2.62 KB SRAM), DAE-PINNs for multibody dynamics, and hybrid parallel robotics." />
+  <meta property="og:description" content="Sub-millisecond adaptive Koopman OSQP-MPC (0.17 ms, 2.62 KB SRAM), DAE-PINNs for multibody dynamics, and SO(2)-equivariant SO(3)-PINNs for coaxial parallel robotics." />
   <meta property="og:image" content="https://karimasy.github.io/assets/architecture.png" />
 
   <!-- Fonts -->
@@ -153,8 +153,8 @@
             <span>Generalized-coordinate system identification, FP32 implicit regularization, and zero-lag Hamiltonian state estimation.</span>
           </div>
           <div class="focus-row">
-            <strong>Parallel Mechanisms</strong>
-            <span>6-DOF hybrid Delta + Spherical Parallel Manipulator kinematics (&lt;0.2% error) and NI myRIO / ROS 2 hardware integration.</span>
+            <strong>Geometric PINNs &amp; Parallel Mechanisms</strong>
+            <span>Label-free SO(2)-equivariant SO(3)-PINN + 1-step cubic Lie-Taylor FK solver (109 &mu;s, 1.83&times;10<sup>&minus;9</sup>&deg;) and 40-shot IMU calibration for coaxial 3-RRR SPMs.</span>
           </div>
         </div>
       </section>
@@ -181,6 +181,19 @@
             <a href="https://youtu.be/Pqpmd5YXKkU" target="_blank" rel="noopener">4K Video</a>
             <button type="button" class="link-btn bibtex-btn" data-bib="bib-isatra">BibTeX</button>
           </div>
+        </article>
+
+        <article class="pub-item">
+          <div class="pub-top">
+            <span class="tag tag-blue">Mechanism and Machine Theory (Elsevier) &middot; Q1</span>
+            <span class="tag tag-muted">Submitted</span>
+            <span class="pub-year">Dec 2026</span>
+          </div>
+          <h3>SO(2)-Equivariant Manifold-Constrained Physics-Informed Forward Kinematics with Single-Step Lie-Taylor Refinement for a Reconfigurable Coaxial 3-RRR Spherical Parallel Manipulator</h3>
+          <p class="pub-authors"><strong>Karim M. Asy</strong>, Mohamed A. Nasser <span class="muted">(First &amp; Corresponding Author)</span></p>
+          <p class="pub-desc">
+            Unifies coaxial 3-RRR orientation reconciliation, a 7-hole indexing-link workspace Pareto sweep (peak GCI 0.8924), curved-link virtual-work dynamics, and a label-free Adaptive-Sobolev SO(3)-PINN + deterministic 1-step Lie-Taylor solver (1.83&times;10<sup>&minus;9</sup>&deg; in 109.0 &mu;s CPU, zero branch flips, 70.5% error cut via 40-shot IMU calibration; 68/68 automated tests).
+          </p>
         </article>
 
         <article class="pub-item">
@@ -298,6 +311,65 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
             <figcaption>4K UHD side-by-side flight benchmark on YouTube.</figcaption>
           </figure>
         </div>
+
+        <hr class="divider" />
+
+        <div class="eyebrow">
+          <span>COAXIAL 3-RRR SPM &middot; HYBRID SO(3)-PINN BENCHMARK</span>
+        </div>
+        <p class="section-intro">
+          Single-threaded pure-NumPy CPU determinism (2,000 sequential calls) and 40-shot noisy IMU sim-to-real calibration (&sigma; = 0.20&deg;, &plusmn;0.5&deg; link tolerances, 600 PPR encoders).
+        </p>
+
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Metric (Coaxial 3-RRR SPM)</th>
+                <th>Baseline</th>
+                <th>Proposed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pure-NumPy PINN inference (CPU)</td>
+                <td>410.9 &mu;s (PyTorch CPU)</td>
+                <td><strong>40.8 &mu;s</strong> (17.40 kHz, 0.0193&deg;)</td>
+              </tr>
+              <tr>
+                <td>Hybrid 1-step Lie-Taylor FK (CPU)</td>
+                <td>148.5 &mu;s (Warm Lie-Newton)</td>
+                <td><strong>109.0 &mu;s</strong> (7.08 kHz, 1.83&times;10<sup>&minus;9</sup>&deg;)</td>
+              </tr>
+              <tr>
+                <td>Near-singularity mean error (500 poses)</td>
+                <td>0.0400&deg; (Uniform PINN)</td>
+                <td><strong>0.0261&deg;</strong> (1.53&times; better, 0% flips)</td>
+              </tr>
+              <tr>
+                <td>40-shot noisy IMU calibration (7.67 s)</td>
+                <td>0.5837&deg; (Nominal CAD FK)</td>
+                <td><strong>0.1720&deg;</strong> (&minus;70.53% error)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="doc-figure" style="margin-bottom: 18px;">
+          <img src="assets/spm_pinn_arch.svg" alt="SO(2)-equivariant Adaptive-Sobolev SO(3)-PINN and 1-step Lie-Taylor hybrid architecture" class="zoomable" onerror="this.parentElement.style.display='none'" />
+          <figcaption>Architecture: exact SO(2) coaxial spin factorization + hard S&sup3; &rarr; SO(3) projection feeding deterministic 1-step Lie-Taylor polish and a 323-parameter IMU residual adapter.</figcaption>
+        </figure>
+
+        <div class="media-pair">
+          <figure class="doc-figure">
+            <img src="assets/spm_ablation.svg" alt="Five-model ablation across nominal and near-singularity workspace regimes" class="zoomable" onerror="this.parentElement.style.display='none'" />
+            <figcaption>5-model ablation: hard S&sup3; projection eliminates rigidity breakdown; SO(2) equivariance cuts error &gt;12&times;; 1-step Lie-Taylor hits 10<sup>&minus;9</sup>&deg;.</figcaption>
+          </figure>
+          <figure class="doc-figure">
+            <img src="assets/spm_sim2real.svg" alt="40-shot noisy IMU sim-to-real calibration under link tolerances" class="zoomable" onerror="this.parentElement.style.display='none'" />
+            <figcaption>40-shot IMU calibration (&minus;70.53% mean error in 7.67 s) compensating &plusmn;0.5&deg; 3D-printed link tolerances.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <!-- Section 5: Hardware & Teaching -->
@@ -305,7 +377,7 @@ python benchmarks/04_closed_loop_payload_drop.py</code></pre>
         <h2>Hardware &amp; teaching</h2>
 
         <ul class="simple-list">
-          <li><strong>3-DOF Spherical Parallel Manipulator (2025&ndash;Present):</strong> Leading physical build and NI myRIO real-time encoder/vision control integration for a 6-axis manufacturing platform.</li>
+          <li><strong>Reconfigurable 3-DOF Coaxial SPM Testbed (2025&ndash;Present):</strong> Designing a 7-hole indexing-link coaxial SPM (&alpha;<sub>1</sub> &in; [15&deg;, 75&deg;]) with verified 11.26&times;&ndash;15.82&times; NEMA-23 torque margins; building the NI myRIO-1900 FPGA/RT testbed (600 PPR quadrature encoders, GY-87 IMU) for live experimental validation.</li>
           <li><strong>6-DOF Hybrid Parallel Robot (E-JUST):</strong> Dual-level Jetson Nano, Teensy 4.1, and Arduino Due control stack; 3-axis CNC router build; ANSYS FEA and MSC ADAMS multibody modeling.</li>
           <li><strong>Assistant Lecturer, Menoufia University (2024&ndash;Present):</strong> Teaching <em>Robotics</em>, <em>Advanced Control</em>, and <em>Mechatronic System Design</em> (110+ students/semester); supervising ROS/Yanshee humanoid graduation projects.</li>
           <li><strong>Teaching Assistant (2018&ndash;2021):</strong> Instructed <em>Automatic Control</em>, <em>Theory of Machines</em>, and <em>Mechanical Design</em> across 6 terms.</li>
@@ -451,6 +523,7 @@ GitHub: https://github.com/karimAsy
 
 ## Publications
 - Asy, K. M., &amp; El-Hussieny, H. (2026). Asynchronous Physics-Aware Adaptation for Ultra-Fast Koopman MPC on Agile Quadrotors. ISA Transactions (Elsevier, Q1, IF 6.6). https://doi.org/10.1016/j.isatra.2026.11.023 | Code: https://github.com/karimAsy/async-pinn-koopman-mpc | Video: https://youtu.be/Pqpmd5YXKkU
+- Asy, K. M., &amp; Nasser, M. A. (2026). SO(2)-Equivariant Manifold-Constrained Physics-Informed Forward Kinematics with Single-Step Lie-Taylor Refinement for a Reconfigurable Coaxial 3-RRR Spherical Parallel Manipulator. Submitted to Mechanism and Machine Theory (Elsevier, Q1).
 - Asy, K. M., &amp; Nada, A. (2026). Physics-Informed System Identification in Generalized Coordinates: Stochastic Regularization and Curriculum Pathologies in Multibody Dynamics. Submitted to Journal of Robotics and Control (JRC).
 - Asy, K. M., et al. (2023). Conceptual Design and Kinematic Analysis of Hybrid Parallel Robot for Accurate Position and Orientation. Proc. 62nd IEEE SICE Annual Conference. https://ieeexplore.ieee.org/document/10354230</template>
 
